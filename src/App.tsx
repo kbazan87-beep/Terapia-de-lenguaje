@@ -20,6 +20,8 @@ const enlaces: EnlaceNav[] = [
     etiqueta: 'Semanas',
     grupo: Array.from({ length: perfil.totalSemanas }, (_, i) => {
       const s = semanas.find((x) => x.numero === i + 1)
+      const sinSesion = perfil.semanasSinSesion.find((x) => x.numero === i + 1)
+      if (sinSesion) return { etiqueta: `Semana ${i + 1}`, detalle: sinSesion.motivo, sinSesion: true }
       return { id: s?.slug, etiqueta: `Semana ${i + 1}`, detalle: s?.titulo ?? 'Próximamente' }
     }),
   },

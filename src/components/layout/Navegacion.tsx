@@ -3,7 +3,8 @@ import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { useSeccionActiva } from '../../hooks/useSeccionActiva'
 
-type ItemSemana = { id?: string; etiqueta: string; detalle: string }
+/** `sinSesion`: semana sin sesión temática (p. ej., examen parcial), sin enlace. */
+type ItemSemana = { id?: string; etiqueta: string; detalle: string; sinSesion?: boolean }
 /** `corta`: etiqueta abreviada para el menú en pantallas medianas (el nombre completo se muestra desde lg). */
 export type EnlaceNav = { id: string; etiqueta: string; corta?: string } | { etiqueta: string; grupo: ItemSemana[] }
 
@@ -64,7 +65,7 @@ export function Navegacion({ enlaces }: { enlaces: EnlaceNav[] }) {
           ) : (
             <span aria-disabled="true" className="flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm text-gris/70">
               {g.etiqueta}
-              <span className="rounded-full border border-dashed border-petroleo-300 px-2 py-0.5 text-[0.7rem]">{g.detalle}</span>
+              <span className={`rounded-full px-2 py-0.5 text-[0.7rem] ${g.sinSesion ? 'bg-lavanda-50 font-semibold text-lavanda-700' : 'border border-dashed border-petroleo-300'}`}>{g.detalle}</span>
             </span>
           )}
         </li>

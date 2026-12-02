@@ -8,7 +8,9 @@ export const perfil = {
   periodo: '2026-II',
   docente: 'Dra. Nelly Milagros Rojas Llerena',
   /** Número de semanas del curso; las que aún no tienen materiales se muestran como próximas. */
-  totalSemanas: 7,
+  totalSemanas: 15,
+  /** Semanas sin sesión temática: solo figuran en el menú, con su motivo. */
+  semanasSinSesion: [{ numero: 8, motivo: 'Examen parcial' }],
   concepto: 'Cada voz cuenta: mi recorrido hacia una terapia de lenguaje más cercana a la comunidad',
   frase: 'Creo en una comunicación que llegue a todas las personas, empezando por donde viven.',
   sobreMi: [

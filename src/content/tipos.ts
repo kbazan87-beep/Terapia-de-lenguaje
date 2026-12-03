@@ -257,7 +257,17 @@ export type EvidenciaDialogo = {
   archivo: { href: string; nombre: string }
 }
 
+/** Enlaces a una evidencia que vive en otra sección o fuera de la landing (p. ej., un video en Google Drive). */
+export type EvidenciaEnlace = {
+  tipo: 'enlace'
+  id: string
+  titulo: string
+  descripcion: string
+  enlaces: { titulo: string; texto: string; href: string; boton: string; externo?: boolean }[]
+}
+
 export type Evidencia =
+  | EvidenciaEnlace
   | EvidenciaDialogo
   | EvidenciaImagen
   | EvidenciaTabla

@@ -16,6 +16,7 @@ const tipos: Record<Evidencia['tipo'], string> = {
   caso: 'Caso',
   revision: 'Comparación',
   dialogo: 'Guion',
+  enlace: 'Enlace',
 }
 
 const iconos = [BookOpen, Wrench, MessageCircleHeart]
